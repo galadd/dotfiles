@@ -284,6 +284,25 @@ require('lazy').setup({
     },
   },
 
+  {
+    'iamcco/markdown-preview.nvim',
+
+    cmd = {
+      'MarkdownPreviewToggle',
+      'MarkdownPreview',
+      'MarkdownPreviewStop',
+    },
+
+    build = 'cd app && yarn install',
+
+    ft = { 'markdown' },
+
+    init = function()
+      vim.g.mkdp_filetypes = { 'markdown' }
+      vim.g.mkdp_browser = 'qutebrowser'
+    end,
+  },
+
   -- NOTE: Plugins can also be configured to run Lua code when they are loaded.
   --
   -- This is often very useful to both group configuration, as well as handle
@@ -674,7 +693,26 @@ require('lazy').setup({
         -- clangd = {},
         -- gopls = {},
         -- pyright = {},
-        -- rust_analyzer = {},
+        rust_analyzer = {
+          settings = {
+            ['rust-analyzer'] = {
+              cargo = {
+                -- This ensures all code paths are analyzed.
+                allFeatures = true,
+                -- Load output from `cargo check` to understand the build better
+                loadOutDirsFromCheck = true,
+              },
+              procMacro = {
+                -- Essential for libraries that use macros (like serde, sqlx, etc.)
+                enable = true,
+              },
+              checkOnSave = {
+                -- Use clippy if available for better lints, or stick to check
+                command = 'clippy',
+              },
+            },
+          },
+        },
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         --
         -- Some languages (like typescript) have entire language plugins that can be useful:
