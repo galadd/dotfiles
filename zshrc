@@ -10,16 +10,14 @@ setopt NO_BEEP
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
-alias zshconfig="vim ~/.zshrc"
-alias vimconfig="vim ~/.config/nvim/init.vim"
-alias vimplug="vim ~/.config/nvim/vim-plug/plugins.vim"
-alias vimkeybind="vim ~/.config/nvim/keybinds.vim"
-alias farm="vim ~/.twitter_farm"
+alias zshconfig="nvim ~/.zshrc"
+# deprecated. now using kickstart.nvim
+# alias vimconfig="vim ~/.config/nvim/init.vim"
+# alias vimplug="vim ~/.config/nvim/vim-plug/plugins.vim"
+# alias vimkeybind="vim ~/.config/nvim/keybinds.vim"
 
-alias github="vim ~/keys/github.md"
-alias botplan="vim ~/bot/plan.md"
-alias updates="vim ~/Documents/notes/updates-cr.txt"
-alias fly="vim ~/Documents/notes/fly.txt"
+alias github="nvim ~/keys/github.md"
+alias updates="nvim ~/Documents/notes/updates-cr.txt"
 
 # alias run if it is in a Cargo project directory (cargo run -q), otherwise don't run
 alias run="if [ -f Cargo.toml ]; then cargo run -q; 
@@ -33,8 +31,6 @@ alias build="if [ -f Cargo.toml ]; then cargo build;
 alias py="python3"
 
 alias cls="clear"
-
-alias vim=nvim
 
 # alias to cd into a directory and list its contents
 function cdl() {
@@ -103,7 +99,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Uncomment the following line if you want to disable marking untracked files
 # under VCS as dirty. This makes repository status check for large repositories
 # much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
+DISABLE_UNTRACKED_FILES_DIRTY="true"
 
 # Uncomment the following line if you want to change the command execution time
 # stamp shown in the history command output.
